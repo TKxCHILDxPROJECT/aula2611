@@ -24,3 +24,36 @@ export const adicionar = async (req, res) => {
     }
 
 };
+
+export const listar = async (req, res) => {
+    try {
+        const clientes = await Cliente.findAll();
+
+        res.status(200).json(clientes);
+
+    } catch (erro) {
+        res.status(500).json({
+            message: 'Erro ao listar clientes',
+            erro: erro.message
+        });
+    }
+};
+
+export const buscarPorId = async (req,res) => {
+
+    try{
+       const clientes = await Cliente.findByPk(req.params.id);
+        if(!cliente){
+            return res.status(404).json({
+                message: 'usuario não encontrado'
+            });
+
+        }
+
+    }catch(erro){
+        res.status(500).json({
+            message: 'Erro ao buscar usuario'
+        });
+
+    }
+};
