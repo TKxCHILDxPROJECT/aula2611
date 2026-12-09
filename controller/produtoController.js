@@ -27,5 +27,46 @@ export const adicionar = async(req, res) => {
 };
 
 export const listar = async(req,res) =>{
-    try
-}
+    try{
+         const produtos = await Produto.findAll();
+
+        res.status(200).json(produtos); 
+    } catch (erro){
+        res.status(500).json({
+            message: ' Erro ao listar produtos',
+            erro: erro.message
+        });
+    }
+};
+
+export const buscarPorId = async (req,res) => {
+    try{
+        const produtos = await Produto.findByPk(req.params.id);
+        if(!produto){
+            return res.status(404).json({
+                message:'usuario não encontrado'
+            });
+        }
+    }catch(erro){
+        res.status(500).json({
+            message:'Erro ao buscar usuario'
+        });
+    }
+};
+
+export const atualizar = async (req, res) =>{
+    const produto = await produto.findByPk(req.params.id);
+    try{
+    if(!produto){
+        return res.status(400).json({
+            mensagem: 'produto não encontrado'
+        });
+
+        }
+    }catch(erro){
+        res.status(500).json({
+            message: 'erro ao atualizar produto'
+        });
+    }
+
+};

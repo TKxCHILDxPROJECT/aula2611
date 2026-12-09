@@ -45,15 +45,31 @@ export const buscarPorId = async (req,res) => {
        const clientes = await Cliente.findByPk(req.params.id);
         if(!cliente){
             return res.status(404).json({
-                message: 'usuario não encontrado'
+                message: 'Cliente não encontrado'
             });
 
         }
 
     }catch(erro){
         res.status(500).json({
-            message: 'Erro ao buscar usuario'
+            message: 'Erro ao buscar Cliente'
         });
 
+    }
+};
+
+export const atualizar = async (req, res) =>{
+    try{
+        const Cliente = await cliente.findByPk(req.params.id);
+        if(!cliente){
+            return res.status(404).json({
+                mensagem: 'Cliente não encontrado'
+            });
+        }
+        
+    }catch(erro){
+        res.status(500).json({
+            message: 'Erro ao atualizar Cliente'
+        });
     }
 };
